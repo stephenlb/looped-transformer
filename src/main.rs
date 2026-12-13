@@ -3,7 +3,9 @@
 /// Looped Transformer
 /// Based on: https://yifanzhang-pro.github.io/recurrent-looped-tranformer/Recurrent_Looped_Transformer.pdf
 
-$300K / USD --> Electrical Data Center Engineer
+
+//Weights Bias <-> Parameters
+
 
 ///  Outline of 
 ///  "Hi stephen whats kernal" --> Tokens
@@ -18,9 +20,9 @@ $300K / USD --> Electrical Data Center Engineer
     ///  input layer                 |
     ///  Self Attention -> QKV O     | 3x
     ///  Output ----------------------
-   tokesn -> Q -> Matrix 2d Array
-    K -> Matrix 2d Array
-    V -> Matrix 2d Array
+   //tokesn -> Q -> Matrix 2d Array
+   // K -> Matrix 2d Array
+   // V -> Matrix 2d Array
 /// Output -> logits "next most likely word"
 /// Softmax
 /// Select token
@@ -28,6 +30,24 @@ $300K / USD --> Electrical Data Center Engineer
 /// 
 /// 
 /// 
+
+struct Attention {
+}
+
+// Loopped
+struct DecoderBlock {
+    attention: Attention
+}
+
+struct FeedForward {
+    linear1: String,
+    activation: String,
+    linear2: String,
+}
+
+struct RecurrentLoopedTransfomer {
+    embedding: String
+}
 
 fn main() {
     println!("Hello, world!");
