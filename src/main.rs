@@ -1,8 +1,26 @@
 /// Looped Transformer
 /// Looped Transformer
+/// Recurrent Looped Transformer
+/// Huamn Brain = 100 Trillion 1000 Trillion
+/// AI brain = 10 Trillion
+/// Goal = Learning the ai stack for SOTA Models
 /// Looped Transformer
 /// Based on: https://yifanzhang-pro.github.io/recurrent-looped-tranformer/Recurrent_Looped_Transformer.pdf
+/// Rust programming language
+/// Candle Lib by Hugginface
+///  Blum StephenGPT
 
+
+
+/// TODO a forward pass on basic
+/// TODO find a tokenizern - some other persons tokenizer
+/// TODO how many params should it be????? 101m
+/// TODO 
+/// TODO 
+
+use candle_core::{Result, Tensor, Device, DType};
+use candle_nn::{Embedding, Linear};
+use candle_nn::{VarBuilder, VarMap, embedding, linear};
 
 //Weights Bias <-> Parameters
 
@@ -34,21 +52,62 @@
 struct Attention {
 }
 
-// Loopped
-struct DecoderBlock {
+struct EncoderBlock {
     attention: Attention
 }
 
+// Loopped
+struct DecoderBlock {
+    attention: Attention,
+}
+
 struct FeedForward {
-    linear1: String,
-    activation: String,
-    linear2: String,
+    linear1: Linear,
+    linear2: Linear,
+}
+
+impl FeedForward {
+    fn new(varbuilder: VarBuilder) -> Result<Self> {
+        let linear1 = linear(1, 1, varbuilder.pp("linear1"))?;
+        let linear2 = linear(1, 1, varbuilder.pp("linear1"))?;
+
+        Ok(Self {
+            linear1,
+            linear2,
+        })
+    }
+
 }
 
 struct RecurrentLoopedTransfomer {
-    embedding: String
+    embed: Embedding,
+    ff: FeedForward,
 }
 
-fn main() {
+impl RecurrentLoopedTransfomer {
+    fn init(varbuilder: VarBuilder) -> Result<Self> {
+        let embed = embedding(
+            10, 10,
+            varbuilder.pp("embedding")
+        )?;
+        let ff: FeedForward = FeedForward::new(varbuilder)?;
+
+        Ok(Self {
+            embed,
+            ff,
+        })
+    }
+}
+
+fn main() -> Result<()> {
+    let varmap = VarMap::new();
+    let device = Device::Cpu;
+    let varbuilder = VarBuilder::from_varmap(
+        &varmap,
+        DType::F32,
+        &device,
+    );
+    let model = RecurrentLoopedTransfomer::init(varbuilder);
     println!("Hello, world!");
+    Ok(())
 }
