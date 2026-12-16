@@ -10,24 +10,6 @@
         "content": {
           "strings": [
             {
-              "csi": "\u001b[1m\u001b[92m",
-              "raw": "    Checking"
-            },
-            {
-              "csi": "",
-              "raw": " recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
               "csi": "\u001b[1m\u001b[33m",
               "raw": "warning"
             },
@@ -1248,7 +1230,7 @@
             },
             {
               "csi": "",
-              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.09s"
+              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.04s"
             }
           ]
         }
