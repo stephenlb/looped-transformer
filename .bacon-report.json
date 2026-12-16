@@ -1375,7 +1375,7 @@
             },
             {
               "csi": "",
-              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.13s"
+              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.14s"
             }
           ]
         }

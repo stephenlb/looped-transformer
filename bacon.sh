@@ -1305,97 +1305,190 @@ scene_ok_aurora() {
 
 # ---------------------------------------------------- happy scene: sunrise ---
 
-# Sunrise over open water: half a sun on the horizon, a shimmering reflection
-# column, wave rows that each drift at their own speed, gulls, and a boat.
+# Sundown over open water: a dusk sky with the first stars, a sun half sunk
+# into the horizon, lit cloud streaks, a calm sea whose swell grows toward the
+# viewer, a broken glitter path under the sun, gulls, and a sailboat
+# silhouette crossing in front of it all.
 SUN_SEA=("  ▄███▄  " " ███████ " "█████████")
 BOAT=("  ▲  " " ╱|╲ " "╲___╱")
+DUSK_SUN=("   ▂▄▆▇▇▇▆▄▂   " " ▄███████████▄ " "███████████████")
+SAILBOAT=("      │" "     ▟│▙" "    ▟█│█▙" "   ▟██│██▙" \
+          "  ▄▄▄▄▄▄▄▄▄▄▄▄" "   ▀▀▀▀▀▀▀▀▀")
+DUSK_CLOUD=("▁▂▂▃▃▃▂▂▂▁▁" "▁▁▂▂▂▃▃▃▃▂▂▂▁▁▁" "▁▂▃▃▂▂▁")
+
+# put, but leading and trailing blanks are skipped so the scene shows through
+put_trim() { # row col style text
+    local t=$4 c=$2 s
+    s=${t%%[! ]*}; t=${t#"$s"}; c=$(( c + ${#s} ))
+    s=${t##*[! ]}; t=${t%"$s"}
+    put "$1" "$c" "$3" "$t"
+}
+
+# MIX3 = rgb of row r's backdrop moved k/1000 of the way toward r g b
+mix_bg() { # row r g b k -> MR MG MB
+    local br=${BGROW_R[$1]:-12} bg=${BGROW_G[$1]:-12} bb=${BGROW_B[$1]:-16}
+    MR=$(( br + ($2 - br) * $5 / 1000 ))
+    MG=$(( bg + ($3 - bg) * $5 / 1000 ))
+    MB=$(( bb + ($4 - bb) * $5 / 1000 ))
+}
 
 scene_ok_sunrise() {
-    local f=$1 r t i x y hz top msg off pulse g
+    local f=$1 r t i x y d k hz top msg off pulse sh len gap span
     hz=$(( H * 45 / 100 ))
-    (( hz < 4 )) && hz=4
+    (( hz < 5 )) && hz=5
     (( hz > H-4 )) && hz=$(( H-4 ))
+    span=$(( H - 1 - hz )); (( span < 1 )) && span=1
     BG_KIND=4
-    if [ "$BG_KEY" != "sunrise$H" ]; then
+    if [ "$BG_KEY" != "sunrise$H.$W" ]; then
         bgtable_reset
+        # indigo overhead, rose through the middle, ember at the waterline
         for (( r=1; r<=hz; r++ )); do
-            t=$(( (r-1)*1000 / hz ))
-            bgtable_row "$r" $(( 72 + 180*t/1000 )) $(( 38 + 122*t/1000 )) \
-                             $(( 96 + 20*t/1000 ))
+            t=$(( (r-1)*1000 / (hz>1 ? hz-1 : 1) ))
+            if (( t < 550 )); then
+                t=$(( t * 1000 / 550 ))
+                bgtable_row "$r" $(( 28 + 112*t/1000 )) $(( 22 + 44*t/1000 )) \
+                                 $(( 60 + 56*t/1000 ))
+            else
+                t=$(( (t-550) * 1000 / 450 ))
+                bgtable_row "$r" $(( 140 + 112*t/1000 )) $(( 66 + 98*t/1000 )) \
+                                 $(( 116 - 20*t/1000 ))
+            fi
         done
+        # the sea mirrors the sky's dusk near the horizon, then deepens
         for (( r=hz+1; r<=H-1; r++ )); do
-            t=$(( (r-hz)*1000 / (H-hz>0 ? H-hz : 1) ))
-            bgtable_row "$r" $(( 26 + 10*t/1000 )) $(( 58 + 24*t/1000 )) \
-                             $(( 104 - 40*t/1000 ))
+            t=$(( (r-hz-1)*1000 / span ))
+            bgtable_row "$r" $(( 96 - 82*t/1000 )) $(( 70 - 50*t/1000 )) \
+                             $(( 118 - 70*t/1000 ))
         done
-        BG_KEY="sunrise$H"
+        # swell tiles: sparse and fine far off, fuller close in
+        tile_of "˜             ˜˜         " $(( W + 30 )); DUSK_W0=$TILE
+        tile_of "~         ˜       " $(( W + 30 ));        DUSK_W1=$TILE
+        tile_of "~~       ~         ≈      " $(( W + 30 )); DUSK_W2=$TILE
+        tile_of "━" 40; DUSK_THICK=$TILE
+        tile_of "─" 40; DUSK_THIN=$TILE
+        BG_KEY="sunrise$H.$W"
     fi
     bgtable_paint
 
+    # where the banner goes decides where the gulls have room to fly
+    local big=0 glo ghi
+    top=$(( hz - 9 ))
+    (( H >= 20 && W >= 60 && top >= 1 )) && big=1
+    if (( big )); then glo=2; ghi=$(( top - 2 ))
+    else glo=4; ghi=$(( hz - 4 )); fi
+    (( ghi < glo )) && ghi=$glo
+
+    # first stars, high up where the sky is darkest
+    for (( i=0; i<14; i++ )); do
+        y=$(( 1 + (i * 7 + i*i) % (hz / 3 > 1 ? hz / 3 : 1) ))
+        x=$(( 1 + (i * 53 + i*i*17) % W ))
+        k=$(( 250 + ${SIN[$(( (f + i*13) % 60 ))]} * 450 / 1000 ))
+        mix_bg "$y" 255 240 220 "$k"
+        sty "$MR" "$MG" "$MB" "${BGROW_R[$y]}" "${BGROW_G[$y]}" "${BGROW_B[$y]}"
+        (( i % 4 )) && put "$y" "$x" "$STY" "·" || put "$y" "$x" "$STY" "✦"
+    done
+
     pulse=${SIN[$(( f % 60 ))]}
     local sc=$(( W / 3 ))
-    # the sun, sitting on the waterline
+    # the sun, half under the waterline: pale gold on top, deep amber below
     for i in 0 1 2; do
         r=$(( hz - 2 + i ))
-        (( r < 1 || r > hz )) && continue
-        bgtable_sty 255 $(( 168 + pulse * 50 / 1000 )) 90 "$r"
-        put "$r" $(( sc - 4 )) "$STY" "${SUN_SEA[$i]}"
+        (( r < 1 )) && continue
+        sty 255 $(( 228 - i*26 + pulse*16/1000 )) $(( 150 - i*30 )) \
+            "${BGROW_R[$r]}" "${BGROW_G[$r]}" "${BGROW_B[$r]}"
+        put_trim "$r" $(( sc - 7 )) "$STY" "${DUSK_SUN[$i]}"
     done
 
-    # wave rows: one tile sliced at a per-row offset, so the sea drifts in bands
-    tile_of "≈  ~ ˜ ≈~  " $(( W + 16 ))
-    for (( r=hz+1; r<=H-1; r++ )); do
-        off=$(( (f * (1 + r % 3) / 3 + r * 5) % 12 ))
-        t=$(( (r-hz)*1000 / (H-hz>0 ? H-hz : 1) ))
-        bgtable_sty $(( 120 - 40*t/1000 )) $(( 190 - 50*t/1000 )) \
-                    $(( 235 - 60*t/1000 )) "$r"
-        put "$r" 1 "$STY" "${TILE:off:W}"
-    done
-
-    # the sun's reflection: a broken gold column under the disc
-    for (( r=hz+1; r<=H-1; r++ )); do
-        (( (r + f/4) % 3 == 0 )) && continue
-        g=$(( 150 + ${SIN[$(( (f*3 + r*9) % 60 ))]} * 90 / 1000 ))
-        bgtable_sty 255 "$g" 110 "$r"
-        x=$(( sc - 2 + (${SIN[$(( (f*2 + r*17) % 60 ))]} - 500) / 250 ))
-        put "$r" "$x" "$STY" "≈≈≈≈"
-    done
-
-    # gulls over the water
+    # thin cloud streaks lit from below, drifting at their own pace
     for i in 0 1 2; do
-        x=$(( (f * 3 / 10 + i * 23) % (W + 16) - 8 ))
-        y=$(( 2 + i * 2 + hz / 6 ))
-        (( y < 1 || y > hz )) && continue
-        bgtable_sty 60 40 60 "$y"
-        if (( (f/5 + i) % 2 )); then put "$y" "$x" "$STY" "╲╱"
-        else                         put "$y" "$x" "$STY" "╱╲"; fi
+        y=$(( hz - 1 - i * 2 ))
+        (( y < 2 )) && continue
+        x=$(( (f * (2 + i) / 20 + i * 47) % (W + 30) - 15 ))
+        mix_bg "$y" 255 196 176 $(( 420 - i * 60 ))
+        sty "$MR" "$MG" "$MB" "${BGROW_R[$y]}" "${BGROW_G[$y]}" "${BGROW_B[$y]}"
+        put "$y" "$x" "$STY" "${DUSK_CLOUD[$i]}"
     done
 
-    # a boat, bobbing a row as it crosses
-    local bx=$(( (f * 2 / 5) % (W + 14) - 7 ))
-    local by=$(( hz + 2 + (f / 9) % 2 ))
+    # the swell: each row drifts at its own speed, faster toward the viewer
+    for (( r=hz+1; r<=H-1; r++ )); do
+        d=$(( r - hz ))
+        off=$(( (f * (1 + d) / 6 + r * 37) % 25 ))
+        mix_bg "$r" 200 180 230 $(( 220 + d * 260 / span ))
+        sty "$MR" "$MG" "$MB" "${BGROW_R[$r]}" "${BGROW_G[$r]}" "${BGROW_B[$r]}"
+        if (( d <= 2 )); then put "$r" 1 "$STY" "${DUSK_W0:off:W}"
+        elif (( d <= 5 )); then put "$r" 1 "$STY" "${DUSK_W1:off:W}"
+        else put "$r" 1 "$STY" "${DUSK_W2:off:W}"; fi
+    done
+
+    # the glitter path: broken gold strokes, widest at the horizon, fading
+    # and narrowing as they come in
+    for (( r=hz+1; r<=H-1; r++ )); do
+        d=$(( r - hz ))
+        # close in, the path breaks up: rows drop out in a drifting pattern
+        (( d > 3 && (r * 5 + f / 5) % 4 == 0 )) && continue
+        sh=${SIN[$(( (f*3 + r*13) % 60 ))]}
+        k=$(( (950 - (d-1) * 520 / span) * (650 + sh * 35 / 100) / 1000 ))
+        mix_bg "$r" 255 186 96 "$k"
+        sty "$MR" "$MG" "$MB" "${BGROW_R[$r]}" "${BGROW_G[$r]}" "${BGROW_B[$r]}"
+        len=$(( 15 - d * 11 / span ))
+        (( sh > 750 )) && len=$(( len - 2 ))
+        (( len < 3 )) && len=3
+        x=$(( sc - len / 2 + (${SIN[$(( (f*2 + r*17) % 60 ))]} - 500) / 260 ))
+        gap=$(( 1 + (f / 3 + r * 7) % (len - 2) ))   # leaves >= 1 cell after it
+        if (( d <= 2 )); then
+            put "$r" "$x" "$STY" "${DUSK_THICK:0:gap}"
+            put "$r" $(( x + gap + 1 )) "$STY" "${DUSK_THICK:0:len-gap-1}"
+        else
+            put "$r" "$x" "$STY" "${DUSK_THIN:0:gap}"
+            put "$r" $(( x + gap + 1 )) "$STY" "${DUSK_THIN:0:len-gap-1}"
+        fi
+    done
+
+    # gulls gliding, rising and falling a little on the air
     for i in 0 1 2; do
-        r=$(( by + i ))
+        x=$(( (f * (3 + i) / 12 + i * 29) % (W + 16) - 8 ))
+        y=$(( glo + (i * 2) % (ghi - glo + 1) \
+              + (${SIN[$(( (f + i*20) % 60 ))]} > 700 ? 1 : 0) ))
+        (( y > hz - 3 )) && y=$(( hz - 3 ))
+        (( y < 1 )) && continue
+        mix_bg "$y" 34 20 42 860
+        sty "$MR" "$MG" "$MB" "${BGROW_R[$y]}" "${BGROW_G[$y]}" "${BGROW_B[$y]}"
+        if (( (f/6 + i) % 3 )); then put "$y" "$x" "$STY" "~v~"
+        else                         put "$y" "$x" "$STY" "-v-"; fi
+    done
+
+    # a sailboat in silhouette, sails against the sky, hull in the water
+    local bx=$(( (f * 3 / 10 + W * 3 / 5) % (W + 30) - 16 ))
+    local bt=$(( hz - 3 ))
+    for i in 0 1 2 3 4 5; do
+        r=$(( bt + i ))
         (( r < 1 || r > H-1 )) && continue
-        bgtable_sty 250 240 230 "$r"
-        put "$r" "$bx" "$STY" "${BOAT[$i]}"
+        bgtable_sty 38 22 44 "$r"
+        put_trim "$r" "$bx" "$STY" "${SAILBOAT[$i]}"
     done
+    # its wake, trailing off the stern
+    r=$(( hz + 2 ))
+    if (( r <= H-1 )); then
+        mix_bg "$r" 235 220 245 520
+        sty "$MR" "$MG" "$MB" "${BGROW_R[$r]}" "${BGROW_G[$r]}" "${BGROW_B[$r]}"
+        if (( (f/4) % 2 )); then put_trim "$r" $(( bx - 3 )) "$STY" "˜~ "
+        else                     put_trim "$r" $(( bx - 3 )) "$STY" " ~˜"; fi
+    fi
 
-    top=$(( hz - 9 ))
-    if (( H >= 20 && W >= 60 && top >= 1 )); then
-        draw_big "$top" BANNER_OK 255 250 235  120 50 30
+    if (( big )); then
+        draw_big "$top" BANNER_OK 255 248 232  70 30 60
         top=$(( top + 6 ))
     else
         top=1
         msg="✓  ALL GOOD"
         center ${#msg}
-        bgtable_sty 255 250 235 "$top"
+        bgtable_sty 255 248 232 "$top"
         put "$top" "$COL" $'\033[1m'"$STY" "$msg"
         top=$(( top + 1 ))
     fi
     msg="smooth sailing"
     center ${#msg}
-    bgtable_sty 255 225 190 "$top"
+    bgtable_sty 255 214 186 "$top"
     put "$top" "$COL" "$STY" "$msg"
 }
 
