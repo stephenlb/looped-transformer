@@ -18,9 +18,12 @@
 /// TODO 
 /// TODO 
 
-use candle_core::{Result, Tensor, Device, DType};
+use candle_core::{Tensor, Device, DType};
 use candle_nn::{Embedding, Linear};
 use candle_nn::{VarBuilder, VarMap, embedding, linear};
+
+use tokenizers::tokenizer::{Result, Tokenizer};
+//use anyhow::Result;
 
 //Weights Bias <-> Parameters
 
@@ -107,7 +110,13 @@ fn main() -> Result<()> {
         DType::F32,
         &device,
     );
-    let model = RecurrentLoopedTransfomer::init(varbuilder);
-    println!("Hello, world!");
+    let model = RecurrentLoopedTransfomer::init(varbuilder)?;
+    let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    let encoding = tk.encode("Hello Wisfiy", true)?;
+    //println!("Tokens: {:?}", encoding.get_tokens());
+    //println!("IDs: {:?}", encoding.get_ids());
+    //println!("Hello, world!");
+    //let decoded = tk.decode(encoding.get_ids())?;
+    //println!("Decoded: {}", decoded);
     Ok(())
 }
