@@ -10,24 +10,6 @@
         "content": {
           "strings": [
             {
-              "csi": "\u001b[1m\u001b[92m",
-              "raw": "    Checking"
-            },
-            {
-              "csi": "",
-              "raw": " recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
               "csi": "\u001b[1m\u001b[33m",
               "raw": "warning"
             },
@@ -218,7 +200,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:113:9"
+              "raw": "src/main.rs:112:9"
             }
           ]
         }
@@ -250,7 +232,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "113"
+              "raw": "112"
             },
             {
               "csi": "",
@@ -367,133 +349,6 @@
             },
             {
               "csi": "\u001b[1m",
-              "raw": ": unused variable: `encoding`"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
-              "csi": "",
-              "raw": "   "
-            },
-            {
-              "csi": "\u001b[1m\u001b[94m",
-              "raw": "--> "
-            },
-            {
-              "csi": "",
-              "raw": "src/main.rs:115:9"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
-              "csi": "",
-              "raw": "    "
-            },
-            {
-              "csi": "\u001b[1m\u001b[94m",
-              "raw": "|"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
-              "csi": "\u001b[1m\u001b[94m",
-              "raw": "115"
-            },
-            {
-              "csi": "",
-              "raw": " "
-            },
-            {
-              "csi": "\u001b[1m\u001b[94m",
-              "raw": "|"
-            },
-            {
-              "csi": "",
-              "raw": "     let encoding = tk.encode(\"Hello Wisfiy\", true)?;"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
-              "csi": "",
-              "raw": "    "
-            },
-            {
-              "csi": "\u001b[1m\u001b[94m",
-              "raw": "|"
-            },
-            {
-              "csi": "",
-              "raw": "         "
-            },
-            {
-              "csi": "\u001b[1m\u001b[33m",
-              "raw": "^^^^^^^^"
-            },
-            {
-              "csi": "",
-              "raw": " "
-            },
-            {
-              "csi": "\u001b[1m\u001b[33m",
-              "raw": "help: if this is intentional, prefix it with an underscore: `_encoding`"
-            }
-          ]
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": []
-        }
-      },
-      {
-        "item_idx": 0,
-        "line_type": {
-          "Raw": "StdErr"
-        },
-        "content": {
-          "strings": [
-            {
-              "csi": "\u001b[1m\u001b[33m",
-              "raw": "warning"
-            },
-            {
-              "csi": "\u001b[1m",
               "raw": ": struct `Attention` is never constructed"
             }
           ]
@@ -516,7 +371,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:55:8"
+              "raw": "src/main.rs:54:8"
             }
           ]
         }
@@ -548,7 +403,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "55"
+              "raw": "54"
             },
             {
               "csi": "",
@@ -679,7 +534,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:58:8"
+              "raw": "src/main.rs:57:8"
             }
           ]
         }
@@ -711,7 +566,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "58"
+              "raw": "57"
             },
             {
               "csi": "",
@@ -798,7 +653,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:63:8"
+              "raw": "src/main.rs:62:8"
             }
           ]
         }
@@ -830,7 +685,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "63"
+              "raw": "62"
             },
             {
               "csi": "",
@@ -917,7 +772,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:68:5"
+              "raw": "src/main.rs:67:5"
             }
           ]
         }
@@ -949,7 +804,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "67"
+              "raw": "66"
             },
             {
               "csi": "",
@@ -1009,7 +864,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "68"
+              "raw": "67"
             },
             {
               "csi": "",
@@ -1061,7 +916,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "69"
+              "raw": "68"
             },
             {
               "csi": "",
@@ -1148,7 +1003,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:86:5"
+              "raw": "src/main.rs:85:5"
             }
           ]
         }
@@ -1180,7 +1035,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "85"
+              "raw": "84"
             },
             {
               "csi": "",
@@ -1240,7 +1095,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "86"
+              "raw": "85"
             },
             {
               "csi": "",
@@ -1292,7 +1147,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "87"
+              "raw": "86"
             },
             {
               "csi": "",
@@ -1357,7 +1212,7 @@
             },
             {
               "csi": "",
-              "raw": ": `recurrent-looped-transformer` (bin \"recurrent-looped-transformer\") generated 8 warnings (run `cargo fix --bin \"recurrent-looped-transformer\" -p recurrent-looped-transformer` to apply 3 suggestions)"
+              "raw": ": `recurrent-looped-transformer` (bin \"recurrent-looped-transformer\") generated 7 warnings (run `cargo fix --bin \"recurrent-looped-transformer\" -p recurrent-looped-transformer` to apply 2 suggestions)"
             }
           ]
         }
@@ -1375,7 +1230,7 @@
             },
             {
               "csi": "",
-              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.14s"
+              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.08s"
             }
           ]
         }
@@ -1565,7 +1420,7 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:113:9"
+            "raw": "src/main.rs:112:9"
           }
         ]
       }
@@ -1593,7 +1448,7 @@
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "113"
+            "raw": "112"
           },
           {
             "csi": "",
@@ -1702,130 +1557,13 @@
           },
           {
             "csi": "\u001b[1m",
-            "raw": ": unused variable: `encoding`"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 3,
-      "line_type": "Location",
-      "content": {
-        "strings": [
-          {
-            "csi": "",
-            "raw": "   "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "--> "
-          },
-          {
-            "csi": "",
-            "raw": "src/main.rs:115:9"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 3,
-      "line_type": "Normal",
-      "content": {
-        "strings": [
-          {
-            "csi": "",
-            "raw": "    "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "|"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 3,
-      "line_type": "Normal",
-      "content": {
-        "strings": [
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "115"
-          },
-          {
-            "csi": "",
-            "raw": " "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "|"
-          },
-          {
-            "csi": "",
-            "raw": "     let encoding = tk.encode(\"Hello Wisfiy\", true)?;"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 3,
-      "line_type": "Normal",
-      "content": {
-        "strings": [
-          {
-            "csi": "",
-            "raw": "    "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "|"
-          },
-          {
-            "csi": "",
-            "raw": "         "
-          },
-          {
-            "csi": "\u001b[1m\u001b[33m",
-            "raw": "^^^^^^^^"
-          },
-          {
-            "csi": "",
-            "raw": " "
-          },
-          {
-            "csi": "\u001b[1m\u001b[33m",
-            "raw": "help: if this is intentional, prefix it with an underscore: `_encoding`"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 3,
-      "line_type": "Normal",
-      "content": {
-        "strings": []
-      }
-    },
-    {
-      "item_idx": 4,
-      "line_type": {
-        "Title": "Warning"
-      },
-      "content": {
-        "strings": [
-          {
-            "csi": "\u001b[1m\u001b[33m",
-            "raw": "warning"
-          },
-          {
-            "csi": "\u001b[1m",
             "raw": ": struct `Attention` is never constructed"
           }
         ]
       }
     },
     {
-      "item_idx": 4,
+      "item_idx": 3,
       "line_type": "Location",
       "content": {
         "strings": [
@@ -1839,13 +1577,13 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:55:8"
+            "raw": "src/main.rs:54:8"
           }
         ]
       }
     },
     {
-      "item_idx": 4,
+      "item_idx": 3,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -1861,13 +1599,13 @@
       }
     },
     {
-      "item_idx": 4,
+      "item_idx": 3,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "55"
+            "raw": "54"
           },
           {
             "csi": "",
@@ -1885,7 +1623,7 @@
       }
     },
     {
-      "item_idx": 4,
+      "item_idx": 3,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -1909,7 +1647,7 @@
       }
     },
     {
-      "item_idx": 4,
+      "item_idx": 3,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -1925,7 +1663,7 @@
       }
     },
     {
-      "item_idx": 4,
+      "item_idx": 3,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -1949,6 +1687,115 @@
       }
     },
     {
+      "item_idx": 3,
+      "line_type": "Normal",
+      "content": {
+        "strings": []
+      }
+    },
+    {
+      "item_idx": 4,
+      "line_type": {
+        "Title": "Warning"
+      },
+      "content": {
+        "strings": [
+          {
+            "csi": "\u001b[1m\u001b[33m",
+            "raw": "warning"
+          },
+          {
+            "csi": "\u001b[1m",
+            "raw": ": struct `EncoderBlock` is never constructed"
+          }
+        ]
+      }
+    },
+    {
+      "item_idx": 4,
+      "line_type": "Location",
+      "content": {
+        "strings": [
+          {
+            "csi": "",
+            "raw": "  "
+          },
+          {
+            "csi": "\u001b[1m\u001b[94m",
+            "raw": "--> "
+          },
+          {
+            "csi": "",
+            "raw": "src/main.rs:57:8"
+          }
+        ]
+      }
+    },
+    {
+      "item_idx": 4,
+      "line_type": "Normal",
+      "content": {
+        "strings": [
+          {
+            "csi": "",
+            "raw": "   "
+          },
+          {
+            "csi": "\u001b[1m\u001b[94m",
+            "raw": "|"
+          }
+        ]
+      }
+    },
+    {
+      "item_idx": 4,
+      "line_type": "Normal",
+      "content": {
+        "strings": [
+          {
+            "csi": "\u001b[1m\u001b[94m",
+            "raw": "57"
+          },
+          {
+            "csi": "",
+            "raw": " "
+          },
+          {
+            "csi": "\u001b[1m\u001b[94m",
+            "raw": "|"
+          },
+          {
+            "csi": "",
+            "raw": " struct EncoderBlock {"
+          }
+        ]
+      }
+    },
+    {
+      "item_idx": 4,
+      "line_type": "Normal",
+      "content": {
+        "strings": [
+          {
+            "csi": "",
+            "raw": "   "
+          },
+          {
+            "csi": "\u001b[1m\u001b[94m",
+            "raw": "|"
+          },
+          {
+            "csi": "",
+            "raw": "        "
+          },
+          {
+            "csi": "\u001b[1m\u001b[33m",
+            "raw": "^^^^^^^^^^^^"
+          }
+        ]
+      }
+    },
+    {
       "item_idx": 4,
       "line_type": "Normal",
       "content": {
@@ -1968,122 +1815,13 @@
           },
           {
             "csi": "\u001b[1m",
-            "raw": ": struct `EncoderBlock` is never constructed"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 5,
-      "line_type": "Location",
-      "content": {
-        "strings": [
-          {
-            "csi": "",
-            "raw": "  "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "--> "
-          },
-          {
-            "csi": "",
-            "raw": "src/main.rs:58:8"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 5,
-      "line_type": "Normal",
-      "content": {
-        "strings": [
-          {
-            "csi": "",
-            "raw": "   "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "|"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 5,
-      "line_type": "Normal",
-      "content": {
-        "strings": [
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "58"
-          },
-          {
-            "csi": "",
-            "raw": " "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "|"
-          },
-          {
-            "csi": "",
-            "raw": " struct EncoderBlock {"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 5,
-      "line_type": "Normal",
-      "content": {
-        "strings": [
-          {
-            "csi": "",
-            "raw": "   "
-          },
-          {
-            "csi": "\u001b[1m\u001b[94m",
-            "raw": "|"
-          },
-          {
-            "csi": "",
-            "raw": "        "
-          },
-          {
-            "csi": "\u001b[1m\u001b[33m",
-            "raw": "^^^^^^^^^^^^"
-          }
-        ]
-      }
-    },
-    {
-      "item_idx": 5,
-      "line_type": "Normal",
-      "content": {
-        "strings": []
-      }
-    },
-    {
-      "item_idx": 6,
-      "line_type": {
-        "Title": "Warning"
-      },
-      "content": {
-        "strings": [
-          {
-            "csi": "\u001b[1m\u001b[33m",
-            "raw": "warning"
-          },
-          {
-            "csi": "\u001b[1m",
             "raw": ": struct `DecoderBlock` is never constructed"
           }
         ]
       }
     },
     {
-      "item_idx": 6,
+      "item_idx": 5,
       "line_type": "Location",
       "content": {
         "strings": [
@@ -2097,13 +1835,13 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:63:8"
+            "raw": "src/main.rs:62:8"
           }
         ]
       }
     },
     {
-      "item_idx": 6,
+      "item_idx": 5,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2119,13 +1857,13 @@
       }
     },
     {
-      "item_idx": 6,
+      "item_idx": 5,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "63"
+            "raw": "62"
           },
           {
             "csi": "",
@@ -2143,7 +1881,7 @@
       }
     },
     {
-      "item_idx": 6,
+      "item_idx": 5,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2167,14 +1905,14 @@
       }
     },
     {
-      "item_idx": 6,
+      "item_idx": 5,
       "line_type": "Normal",
       "content": {
         "strings": []
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": {
         "Title": "Warning"
       },
@@ -2192,7 +1930,7 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Location",
       "content": {
         "strings": [
@@ -2206,13 +1944,13 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:68:5"
+            "raw": "src/main.rs:67:5"
           }
         ]
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2228,13 +1966,13 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "67"
+            "raw": "66"
           },
           {
             "csi": "",
@@ -2252,7 +1990,7 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2284,13 +2022,13 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "68"
+            "raw": "67"
           },
           {
             "csi": "",
@@ -2308,7 +2046,7 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2332,13 +2070,13 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "69"
+            "raw": "68"
           },
           {
             "csi": "",
@@ -2356,7 +2094,7 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2380,14 +2118,14 @@
       }
     },
     {
-      "item_idx": 7,
+      "item_idx": 6,
       "line_type": "Normal",
       "content": {
         "strings": []
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": {
         "Title": "Warning"
       },
@@ -2405,7 +2143,7 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Location",
       "content": {
         "strings": [
@@ -2419,13 +2157,13 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:86:5"
+            "raw": "src/main.rs:85:5"
           }
         ]
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2441,13 +2179,13 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "85"
+            "raw": "84"
           },
           {
             "csi": "",
@@ -2465,7 +2203,7 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2497,13 +2235,13 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "86"
+            "raw": "85"
           },
           {
             "csi": "",
@@ -2521,7 +2259,7 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2545,13 +2283,13 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "87"
+            "raw": "86"
           },
           {
             "csi": "",
@@ -2569,7 +2307,7 @@
       }
     },
     {
-      "item_idx": 8,
+      "item_idx": 7,
       "line_type": "Normal",
       "content": {
         "strings": [
@@ -2594,11 +2332,11 @@
     }
   ],
   "stats": {
-    "warnings": 8,
+    "warnings": 7,
     "errors": 0,
     "test_fails": 0,
-    "location_lines": 8,
-    "normal_lines": 45
+    "location_lines": 7,
+    "normal_lines": 41
   },
   "suggest_backtrace": false,
   "failure_keys": [],

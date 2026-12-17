@@ -23,7 +23,6 @@ use candle_nn::{Embedding, Linear};
 use candle_nn::{VarBuilder, VarMap, embedding, linear};
 
 use tokenizers::tokenizer::{Result, Tokenizer};
-//use anyhow::Result;
 
 //Weights Bias <-> Parameters
 
@@ -112,11 +111,12 @@ fn main() -> Result<()> {
     );
     let model = RecurrentLoopedTransfomer::init(varbuilder)?;
     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
-    let encoding = tk.encode("Hello Wisfiy", true)?;
-    //println!("Tokens: {:?}", encoding.get_tokens());
-    //println!("IDs: {:?}", encoding.get_ids());
+    let input = "Hello Wisfiy";
+    let encoding = tk.encode(input, true)?;
+    println!("Tokens: {:?}", encoding.get_tokens());
+    println!("IDs: {:?}", encoding.get_ids());
     //println!("Hello, world!");
-    //let decoded = tk.decode(encoding.get_ids())?;
-    //println!("Decoded: {}", decoded);
+    let decoded = tk.decode(encoding.get_ids(), true)?;
+    println!("Decoded: {}", decoded);
     Ok(())
 }
