@@ -2,6 +2,8 @@
 /// Looped Transformer
 /// Recurrent Looped Transformer
 /// Huamn Brain = 100 Trillion 1000 Trillion
+/// SOTA = State of the Art
+/// Recurrent looped transofmer - 
 /// AI brain = 10 Trillion
 /// Goal = Learning the ai stack for SOTA Models
 /// Looped Transformer
@@ -19,7 +21,7 @@
 /// TODO 
 
 use candle_core::{Tensor, Device, DType};
-use candle_nn::{Embedding, Linear};
+use candle_nn::{Embedding, Linear, Module};
 use candle_nn::{VarBuilder, VarMap, embedding, linear};
 
 use tokenizers::tokenizer::{Result, Tokenizer};
@@ -71,7 +73,7 @@ struct FeedForward {
 impl FeedForward {
     fn new(varbuilder: VarBuilder) -> Result<Self> {
         let linear1 = linear(1, 1, varbuilder.pp("linear1"))?;
-        let linear2 = linear(1, 1, varbuilder.pp("linear1"))?;
+        let linear2 = linear(1, 1, varbuilder.pp("linear2"))?;
 
         Ok(Self {
             linear1,
@@ -84,12 +86,13 @@ impl FeedForward {
 struct RecurrentLoopedTransfomer {
     embed: Embedding,
     ff: FeedForward,
+    device: Device,
 }
 
 impl RecurrentLoopedTransfomer {
-    fn init(varbuilder: VarBuilder) -> Result<Self> {
+    fn init(device: Device, varbuilder: VarBuilder) -> Result<Self> {
         let embed = embedding(
-            10, 10,
+            50000, 10,
             varbuilder.pp("embedding")
         )?;
         let ff: FeedForward = FeedForward::new(varbuilder)?;
@@ -97,7 +100,15 @@ impl RecurrentLoopedTransfomer {
         Ok(Self {
             embed,
             ff,
+            device,
         })
+
+    }
+    fn forward(&self, input: &Tensor) -> Result<Tensor> {
+        let embeddings = self.embed.forward(input)?;
+        Ok(embeddings)
+
+        //Ok(Tensor::new(&[1f32], &self.device)?)
     }
 }
 
@@ -109,7 +120,7 @@ fn main() -> Result<()> {
         DType::F32,
         &device,
     );
-    let model = RecurrentLoopedTransfomer::init(varbuilder)?;
+    let model = RecurrentLoopedTransfomer::init(device.clone(), varbuilder)?;
     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
     let input = "Hello Wisfiy";
     let encoding = tk.encode(input, true)?;
@@ -118,5 +129,13 @@ fn main() -> Result<()> {
     //println!("Hello, world!");
     let decoded = tk.decode(encoding.get_ids(), true)?;
     println!("Decoded: {}", decoded);
+
+    let tokens = encoding.get_ids();
+    let tt: Vec<u32> = tokens.into();
+    //let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &device)?;
+    let token_tensor = Tensor::new(tt, &device)?;
+    println!("{}", token_tensor);
+    let out = model.forward(&token_tensor)?;
+    println!("{}", out);
     Ok(())
 }
