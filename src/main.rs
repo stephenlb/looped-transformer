@@ -1,7 +1,7 @@
 /// Looped Transformer
 /// Looped Transformer
 /// Recurrent Looped Transformer
-/// Huamn Brain = 100 Trillion 1000 Trillion
+/// Human Brain = 100 Trillion 1000 Trillion
 /// SOTA = State of the Art
 /// Recurrent looped transofmer - 
 /// AI brain = 10 Trillion
@@ -21,8 +21,8 @@
 /// TODO 
 
 use candle_core::{Tensor, Device, DType};
-use candle_nn::{Embedding, Linear, Module};
-use candle_nn::{VarBuilder, VarMap, embedding, linear};
+use candle_nn::{Embedding, Linear, Module, Sequential};
+use candle_nn::{VarBuilder, VarMap, embedding, linear, seq};
 
 use tokenizers::tokenizer::{Result, Tokenizer};
 
@@ -53,6 +53,9 @@ use tokenizers::tokenizer::{Result, Tokenizer};
 /// 
 /// 
 
+const INHIDDEN: usize = 128;
+const INLATENT: usize = 64;
+
 struct Attention {
 }
 
@@ -66,33 +69,40 @@ struct DecoderBlock {
 }
 
 struct FeedForward {
-    linear1: Linear,
-    linear2: Linear,
+    sequence: Sequential,
 }
 
 impl FeedForward {
     fn new(varbuilder: VarBuilder) -> Result<Self> {
-        let linear1 = linear(1, 1, varbuilder.pp("linear1"))?;
-        let linear2 = linear(1, 1, varbuilder.pp("linear2"))?;
+        let sequence = seq()
+            .add(linear(INHIDDEN, INLATENT, varbuilder.pp("linear1"))?)
+            .add_fn(|p| p.gelu())
+            .add(linear(INLATENT, INHIDDEN, varbuilder.pp("linear2"))?);
 
         Ok(Self {
-            linear1,
-            linear2,
+            sequence,
         })
     }
 
+    fn forward(&self, input: &Tensor) -> Result<Tensor> {
+        Ok(self.sequence.forward(input)?)
+    }
 }
 
 struct RecurrentLoopedTransfomer {
+    tokenizer: Tokenizer,
     embed: Embedding,
+    // TODO decoder block
     ff: FeedForward,
     device: Device,
 }
 
 impl RecurrentLoopedTransfomer {
     fn init(device: Device, varbuilder: VarBuilder) -> Result<Self> {
+        let tokenizer = Tokenizer::from_pretrained("bert-base-uncased", None)?;
         let embed = embedding(
-            50000, 10,
+            tokenizer.get_vocab_size(true),
+            INHIDDEN,
             varbuilder.pp("embedding")
         )?;
         let ff: FeedForward = FeedForward::new(varbuilder)?;
@@ -100,13 +110,15 @@ impl RecurrentLoopedTransfomer {
         Ok(Self {
             embed,
             ff,
+            tokenizer,
             device,
         })
 
     }
     fn forward(&self, input: &Tensor) -> Result<Tensor> {
         let embeddings = self.embed.forward(input)?;
-        Ok(embeddings)
+        let out = self.ff.forward(&embeddings)?;
+        Ok(out)
 
         //Ok(Tensor::new(&[1f32], &self.device)?)
     }
