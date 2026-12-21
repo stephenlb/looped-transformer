@@ -13,7 +13,6 @@
 ///  Blum StephenGPT
 
 
-
 /// TODO a forward pass on basic
 /// TODO find a tokenizern - some other persons tokenizer
 /// TODO how many params should it be????? 101m
@@ -115,6 +114,17 @@ impl RecurrentLoopedTransfomer {
         })
 
     }
+
+    fn encode(&self, input: &[&str]) -> Result<Tensor> {
+        let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
+        let encoding = self.tokenizer.encode(input, true)?;
+        Ok(token_tensor)
+    }
+
+    fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+        Ok(["asdf".to_string()].to_vec())
+    }
+
     fn forward(&self, input: &Tensor) -> Result<Tensor> {
         let embeddings = self.embed.forward(input)?;
         let out = self.ff.forward(&embeddings)?;
@@ -136,6 +146,9 @@ fn main() -> Result<()> {
     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
     let input = "Hello Wisfiy";
     let encoding = tk.encode(input, true)?;
+    let test = model.encode(&[input])?;
+
+    println!("Tokens: {:?}", encoding.get_tokens());
     println!("Tokens: {:?}", encoding.get_tokens());
     println!("IDs: {:?}", encoding.get_ids());
     //println!("Hello, world!");
