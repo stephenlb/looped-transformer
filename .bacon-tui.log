@@ -6,1585 +6,6 @@
    [1m[94m|[0m
    [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 5 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 1 suggestion)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  5 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `str` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:118:30
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[str]) -> Result<Tensor> {
-    [1m[94m|[0m                              [1m[91m^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `str`
-    [1m[94m= [0m[1mnote[0m: slice and array elements must have `Sized` type
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:119:71
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], self.device)?;
-    [1m[94m|[0m                            [1m[94m-----------[0m                                [1m[91m^^^^^^^^^^^[0m [1m[91mexpected `&Device`, found `Device`[0m
-    [1m[94m|[0m                            [1m[94m|[0m
-    [1m[94m|[0m                            [1m[94marguments to this function are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: associated function defined here
-   [1m[94m--> [0m/Users/stephen/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/candle-core-0.11.1/src/tensor.rs:427:12
-    [1m[94m|[0m
-[1m[94m427[0m [1m[94m|[0m     pub fn new<A: crate::device::NdArray>(array: A, device: &Device) -> Result<Self> {
-    [1m[94m|[0m            [1m[92m^^^[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m| [0m        let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], [92m&[0mself.device)?;
-    [1m[94m|[0m                                                                       [92m+[0m
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 1 warning
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 1 warning emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  1 warning  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `str` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:118:30
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[str]) -> Result<Tensor> {
-    [1m[94m|[0m                              [1m[91m^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `str`
-    [1m[94m= [0m[1mnote[0m: slice and array elements must have `Sized` type
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:119:71
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], self.device)?;
-    [1m[94m|[0m                            [1m[94m-----------[0m                                [1m[91m^^^^^^^^^^^[0m [1m[91mexpected `&Device`, found `Device`[0m
-    [1m[94m|[0m                            [1m[94m|[0m
-    [1m[94m|[0m                            [1m[94marguments to this function are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: associated function defined here
-   [1m[94m--> [0m/Users/stephen/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/candle-core-0.11.1/src/tensor.rs:427:12
-    [1m[94m|[0m
-[1m[94m427[0m [1m[94m|[0m     pub fn new<A: crate::device::NdArray>(array: A, device: &Device) -> Result<Self> {
-    [1m[94m|[0m            [1m[92m^^^[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m| [0m        let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], [92m&[0mself.device)?;
-    [1m[94m|[0m                                                                       [92m+[0m
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 1 warning
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 1 warning emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  1 warning  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `str` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:118:30
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[str]) -> Result<Tensor> {
-    [1m[94m|[0m                              [1m[91m^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `str`
-    [1m[94m= [0m[1mnote[0m: slice and array elements must have `Sized` type
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:119:71
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], self.device)?;
-    [1m[94m|[0m                            [1m[94m-----------[0m                                [1m[91m^^^^^^^^^^^[0m [1m[91mexpected `&Device`, found `Device`[0m
-    [1m[94m|[0m                            [1m[94m|[0m
-    [1m[94m|[0m                            [1m[94marguments to this function are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: associated function defined here
-   [1m[94m--> [0m/Users/stephen/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/candle-core-0.11.1/src/tensor.rs:427:12
-    [1m[94m|[0m
-[1m[94m427[0m [1m[94m|[0m     pub fn new<A: crate::device::NdArray>(array: A, device: &Device) -> Result<Self> {
-    [1m[94m|[0m            [1m[92m^^^[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m| [0m        let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], [92m&[0mself.device)?;
-    [1m[94m|[0m                                                                       [92m+[0m
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 1 warning
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 1 warning emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  1 warning  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:119:71
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], self.device)?;
-    [1m[94m|[0m                            [1m[94m-----------[0m                                [1m[91m^^^^^^^^^^^[0m [1m[91mexpected `&Device`, found `Device`[0m
-    [1m[94m|[0m                            [1m[94m|[0m
-    [1m[94m|[0m                            [1m[94marguments to this function are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: associated function defined here
-   [1m[94m--> [0m/Users/stephen/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/candle-core-0.11.1/src/tensor.rs:427:12
-    [1m[94m|[0m
-[1m[94m427[0m [1m[94m|[0m     pub fn new<A: crate::device::NdArray>(array: A, device: &Device) -> Result<Self> {
-    [1m[94m|[0m            [1m[92m^^^[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m| [0m        let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], [92m&[0mself.device)?;
-    [1m[94m|[0m                                                                       [92m+[0m
-
-[1mFor more information about this error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 1 warning
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 1 warning emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  1 warning  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:119:71
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], self.device)?;
-    [1m[94m|[0m                            [1m[94m-----------[0m                                [1m[91m^^^^^^^^^^^[0m [1m[91mexpected `&Device`, found `Device`[0m
-    [1m[94m|[0m                            [1m[94m|[0m
-    [1m[94m|[0m                            [1m[94marguments to this function are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: associated function defined here
-   [1m[94m--> [0m/Users/stephen/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/candle-core-0.11.1/src/tensor.rs:427:12
-    [1m[94m|[0m
-[1m[94m427[0m [1m[94m|[0m     pub fn new<A: crate::device::NdArray>(array: A, device: &Device) -> Result<Self> {
-    [1m[94m|[0m            [1m[92m^^^[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m119[0m [1m[94m| [0m        let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], [92m&[0mself.device)?;
-    [1m[94m|[0m                                                                       [92m+[0m
-
-[1mFor more information about this error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 1 warning
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 1 warning emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  1 warning  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: method `encode` is never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 2 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.16s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `str` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:118:30
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[str]) -> Result<Tensor> {
-    [1m[94m|[0m                              [1m[91m^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `str`
-    [1m[94m= [0m[1mnote[0m: slice and array elements must have `Sized` type
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mFor more information about this error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: method `encode` is never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 2 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: method `encode` is never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 2 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: method `encode` is never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 2 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.81s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0433][0m[1m: cannot find module or crate `vec` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:123:12
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m         Ok(vec::new(["asdf"]))
-    [1m[94m|[0m            [1m[91m^^^[0m [1m[91muse of unresolved module or unlinked crate `vec`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: if you wanted to use a crate named `vec`, use `cargo add vec` to add it to your `Cargo.toml`
-[1m[96mhelp[0m: a struct with a similar name exists (notice the capitalization)
-    [1m[94m|[0m
-[1m[94m123[0m [91m- [0m        Ok([91mvec[0m::new(["asdf"]))
-[1m[94m123[0m [92m+ [0m        Ok([92mVec[0m::new(["asdf"]))
-    [1m[94m|[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mFor more information about this error, try `rustc --explain E0433`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0433][0m[1m: cannot find module or crate `vec` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:124:12
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(vec::new(["asdf"]))
-    [1m[94m|[0m            [1m[91m^^^[0m [1m[91muse of unresolved module or unlinked crate `vec`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: if you wanted to use a crate named `vec`, use `cargo add vec` to add it to your `Cargo.toml`
-[1m[96mhelp[0m: a struct with a similar name exists (notice the capitalization)
-    [1m[94m|[0m
-[1m[94m124[0m [91m- [0m        Ok([91mvec[0m::new(["asdf"]))
-[1m[94m124[0m [92m+ [0m        Ok([92mVec[0m::new(["asdf"]))
-    [1m[94m|[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mFor more information about this error, try `rustc --explain E0433`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:12
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf"])
-    [1m[94m|[0m         [1m[94m--[0m [1m[91m^^^^^^^^[0m [1m[91mexpected `Vec<&str>`, found `[&str; 1]`[0m
-    [1m[94m|[0m         [1m[94m|[0m
-    [1m[94m|[0m         [1m[94marguments to this enum variant are incorrect[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected struct `[1m[35mVec<&str>[0m`
-                found array `[1m[35m[&str; 1][0m`
-[1m[96mhelp[0m: the type constructed contains `[&str; 1]` due to the type of the argument passed
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf"])
-    [1m[94m|[0m         [1m[96m^^^[0m[1m[94m--------[0m[1m[96m^[0m
-    [1m[94m|[0m            [1m[94m|[0m
-    [1m[94m|[0m            [1m[94mthis argument influences the type of `Ok`[0m
-[1m[92mnote[0m: tuple variant defined here
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
-[1m[96mhelp[0m: try using a conversion method
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m| [0m        Ok(["asdf"][92m.to_vec()[0m)
-    [1m[94m|[0m                    [92m+++++++++[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mFor more information about this error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `str` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:123:48
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<str>> {
-    [1m[94m|[0m                                                [1m[91m^^^^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `str`
-[1m[92mnote[0m: required by an implicit `Sized` bound in `Vec`
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/alloc/src/vec/mod.rs:438:0
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<str>> {
-    [1m[94m|[0m                                         [1m[94m----------------[0m [1m[94mexpected `Result<Vec<str>, Box<dyn Error + Send + Sync>>` because of return type[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf"])
-    [1m[94m|[0m         [1m[91m^^^^^^^^^^^^[0m [1m[91mexpected `Result<Vec<str>, Box<...>>`, found `Result<[&str; 1], _>`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected enum `Result<[1m[35mVec<str>[0m, [1m[35mBox<(dyn std::error::Error + Send + Sync + 'static)>[0m>`
-               found enum `Result<[1m[35m[&str; 1][0m, [1m[35m_[0m>`
-    [1m[94m= [0m[1mnote[0m: the full name for the type has been written to '/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer/target/debug/deps/recurrent_looped_transformer-f235f5dd68e070ad.long-type-2223167369550033759.txt'
-    [1m[94m= [0m[1mnote[0m: consider using `--verbose` to print the full type name to the console
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:12
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[94m--[0m [1m[91m^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Vec<String>`, found `[String; 1]`[0m
-    [1m[94m|[0m         [1m[94m|[0m
-    [1m[94m|[0m         [1m[94marguments to this enum variant are incorrect[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected struct `[1m[35mVec<std::string::String>[0m`
-                found array `[1m[35m[std::string::String; 1][0m`
-[1m[96mhelp[0m: the type constructed contains `[std::string::String; 1]` due to the type of the argument passed
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[96m^^^[0m[1m[94m--------------------[0m[1m[96m^[0m
-    [1m[94m|[0m            [1m[94m|[0m
-    [1m[94m|[0m            [1m[94mthis argument influences the type of `Ok`[0m
-[1m[92mnote[0m: tuple variant defined here
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
-[1m[96mhelp[0m: try using a conversion method
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m| [0m        Ok(["asdf".to_string()][92m.to_vec()[0m)
-    [1m[94m|[0m                                [92m+++++++++[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mFor more information about this error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `[std::string::String]` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:123:48
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<[String]>> {
-    [1m[94m|[0m                                                [1m[91m^^^^^^^^^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `[std::string::String]`
-[1m[92mnote[0m: required by an implicit `Sized` bound in `Vec`
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/alloc/src/vec/mod.rs:438:0
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<[String]>> {
-    [1m[94m|[0m                                         [1m[94m---------------------[0m [1m[94mexpected `Result<Vec<[String]>, Box<...>>` because of return type[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Result<Vec<[String]>, Box<...>>`, found `Result<[String; 1], _>`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected enum `Result<[1m[35mVec<[std::string::String]>[0m, [1m[35mBox<(dyn std::error::Error + Send + Sync + 'static)>[0m>`
-               found enum `Result<[1m[35m[std::string::String; 1][0m, [1m[35m_[0m>`
-    [1m[94m= [0m[1mnote[0m: the full name for the type has been written to '/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer/target/debug/deps/recurrent_looped_transformer-f235f5dd68e070ad.long-type-8304516206837789684.txt'
-    [1m[94m= [0m[1mnote[0m: consider using `--verbose` to print the full type name to the console
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `[std::string::String]` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:123:48
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<[String]>> {
-    [1m[94m|[0m                                                [1m[91m^^^^^^^^^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `[std::string::String]`
-[1m[92mnote[0m: required by an implicit `Sized` bound in `Vec`
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/alloc/src/vec/mod.rs:438:0
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<[String]>> {
-    [1m[94m|[0m                                         [1m[94m---------------------[0m [1m[94mexpected `Result<Vec<[String]>, Box<...>>` because of return type[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Result<Vec<[String]>, Box<...>>`, found `Result<[String; 1], _>`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected enum `Result<[1m[35mVec<[std::string::String]>[0m, [1m[35mBox<(dyn std::error::Error + Send + Sync + 'static)>[0m>`
-               found enum `Result<[1m[35m[std::string::String; 1][0m, [1m[35m_[0m>`
-    [1m[94m= [0m[1mnote[0m: the full name for the type has been written to '/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer/target/debug/deps/recurrent_looped_transformer-f235f5dd68e070ad.long-type-16645410317171949416.txt'
-    [1m[94m= [0m[1mnote[0m: consider using `--verbose` to print the full type name to the console
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0277][0m[1m: the size for values of type `[&str]` cannot be known at compilation time[0m
-   [1m[94m--> [0msrc/main.rs:123:48
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<[&str]>> {
-    [1m[94m|[0m                                                [1m[91m^^^^^^^^^^^[0m [1m[91mdoesn't have a size known at compile-time[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: the trait `Sized` is not implemented for `[&str]`
-[1m[92mnote[0m: required by an implicit `Sized` bound in `Vec`
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/alloc/src/vec/mod.rs:438:0
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<[&str]>> {
-    [1m[94m|[0m                                         [1m[94m-------------------[0m [1m[94mexpected `Result<Vec<[&str]>, Box<dyn Error + Send + Sync>>` because of return type[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Result<Vec<[&str]>, Box<...>>`, found `Result<[String; 1], _>`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected enum `Result<[1m[35mVec<[&str]>[0m, [1m[35mBox<(dyn std::error::Error + Send + Sync + 'static)>[0m>`
-               found enum `Result<[1m[35m[std::string::String; 1][0m, [1m[35m_[0m>`
-    [1m[94m= [0m[1mnote[0m: the full name for the type has been written to '/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer/target/debug/deps/recurrent_looped_transformer-f235f5dd68e070ad.long-type-10836194700543075878.txt'
-    [1m[94m= [0m[1mnote[0m: consider using `--verbose` to print the full type name to the console
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mSome errors have detailed explanations: E0277, E0308.[0m
-[1mFor more information about an error, try `rustc --explain E0277`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:124:12
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[94m--[0m [1m[91m^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Vec<String>`, found `[String; 1]`[0m
-    [1m[94m|[0m         [1m[94m|[0m
-    [1m[94m|[0m         [1m[94marguments to this enum variant are incorrect[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: expected struct `[1m[35mVec<std::string::String>[0m`
-                found array `[1m[35m[std::string::String; 1][0m`
-[1m[96mhelp[0m: the type constructed contains `[std::string::String; 1]` due to the type of the argument passed
-   [1m[94m--> [0msrc/main.rs:124:9
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m         Ok(["asdf".to_string()])
-    [1m[94m|[0m         [1m[96m^^^[0m[1m[94m--------------------[0m[1m[96m^[0m
-    [1m[94m|[0m            [1m[94m|[0m
-    [1m[94m|[0m            [1m[94mthis argument influences the type of `Ok`[0m
-[1m[92mnote[0m: tuple variant defined here
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
-[1m[96mhelp[0m: try using a conversion method
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m| [0m        Ok(["asdf".to_string()][92m.to_vec()[0m)
-    [1m[94m|[0m                                [92m+++++++++[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1mFor more information about this error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 2 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 2 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  2 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: methods `encode` and `decode` are never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethods in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-[1m[94m...[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: methods `encode` and `decode` are never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethods in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-[1m[94m...[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.68s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: methods `encode` and `decode` are never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethods in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-[1m[94m...[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: methods `encode` and `decode` are never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethods in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-[1m[94m...[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: fields `tokenizer` and `device` are never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfields in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-[1m[94m...[0m
-[1m[94m96[0m [1m[94m|[0m     device: Device,
-   [1m[94m|[0m     [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m[1m: methods `encode` and `decode` are never used[0m
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethods in this implementation[0m
-[1m[94m...[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-[1m[94m...[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.28s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[91merror[E0425][0m[1m: cannot find value `encoding` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:148:30
-    [1m[94m|[0m
-[1m[94m148[0m [1m[94m|[0m     println!("Tokens: {:?}", encoding.get_tokens());
-    [1m[94m|[0m                              [1m[91m^^^^^^^^[0m [1m[91mnot found in this scope[0m
-
-[1m[91merror[E0425][0m[1m: cannot find value `encoding` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:149:27
-    [1m[94m|[0m
-[1m[94m149[0m [1m[94m|[0m     println!("IDs: {:?}", encoding.get_ids());
-    [1m[94m|[0m                           [1m[91m^^^^^^^^[0m [1m[91mnot found in this scope[0m
-
-[1m[91merror[E0425][0m[1m: cannot find value `encoding` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:151:29
-    [1m[94m|[0m
-[1m[94m151[0m [1m[94m|[0m     let decoded = tk.decode(encoding.get_ids(), true)?;
-    [1m[94m|[0m                             [1m[91m^^^^^^^^[0m [1m[91mnot found in this scope[0m
-
-[1m[91merror[E0425][0m[1m: cannot find value `encoding` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:154:18
-    [1m[94m|[0m
-[1m[94m154[0m [1m[94m|[0m     let tokens = encoding.get_ids();
-    [1m[94m|[0m                  [1m[91m^^^^^^^^[0m [1m[91mnot found in this scope[0m
-
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1mFor more information about this error, try `rustc --explain E0425`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 4 previous errors; 3 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  4 errors  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:148:33
-    [1m[94m|[0m
-[1m[94m148[0m [1m[94m|[0m     let encoding = model.encode([input])?;
-    [1m[94m|[0m                          [1m[94m------[0m [1m[91m^^^^^^^[0m [1m[91mexpected `&[&str]`, found `[&str; 1]`[0m
-    [1m[94m|[0m                          [1m[94m|[0m
-    [1m[94m|[0m                          [1m[94marguments to this method are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: method defined here
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[92m^^^^^^[0m        [1m[94m--------------[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m148[0m [1m[94m| [0m    let encoding = model.encode([92m&[0m[input])?;
-    [1m[94m|[0m                                 [92m+[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_tokens` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:149:39
-    [1m[94m|[0m
-[1m[94m149[0m [1m[94m|[0m     println!("Tokens: {:?}", encoding.get_tokens());
-    [1m[94m|[0m                                       [1m[91m^^^^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:150:36
-    [1m[94m|[0m
-[1m[94m150[0m [1m[94m|[0m     println!("IDs: {:?}", encoding.get_ids());
-    [1m[94m|[0m                                    [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:152:38
-    [1m[94m|[0m
-[1m[94m152[0m [1m[94m|[0m     let decoded = tk.decode(encoding.get_ids(), true)?;
-    [1m[94m|[0m                                      [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:155:27
-    [1m[94m|[0m
-[1m[94m155[0m [1m[94m|[0m     let tokens = encoding.get_ids();
-    [1m[94m|[0m                           [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1mSome errors have detailed explanations: E0308, E0599.[0m
-[1mFor more information about an error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 5 previous errors; 3 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  5 errors  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0308][0m[1m: mismatched types[0m
-   [1m[94m--> [0msrc/main.rs:148:33
-    [1m[94m|[0m
-[1m[94m148[0m [1m[94m|[0m     let encoding = model.encode([input])?;
-    [1m[94m|[0m                          [1m[94m------[0m [1m[91m^^^^^^^[0m [1m[91mexpected `&[&str]`, found `[&str; 1]`[0m
-    [1m[94m|[0m                          [1m[94m|[0m
-    [1m[94m|[0m                          [1m[94marguments to this method are incorrect[0m
-    [1m[94m|[0m
-[1m[92mnote[0m: method defined here
-   [1m[94m--> [0msrc/main.rs:118:8
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m        [1m[92m^^^^^^[0m        [1m[94m--------------[0m
-[1m[96mhelp[0m: consider borrowing here
-    [1m[94m|[0m
-[1m[94m148[0m [1m[94m| [0m    let encoding = model.encode([92m&[0m[input])?;
-    [1m[94m|[0m                                 [92m+[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_tokens` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:149:39
-    [1m[94m|[0m
-[1m[94m149[0m [1m[94m|[0m     println!("Tokens: {:?}", encoding.get_tokens());
-    [1m[94m|[0m                                       [1m[91m^^^^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:150:36
-    [1m[94m|[0m
-[1m[94m150[0m [1m[94m|[0m     println!("IDs: {:?}", encoding.get_ids());
-    [1m[94m|[0m                                    [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:152:38
-    [1m[94m|[0m
-[1m[94m152[0m [1m[94m|[0m     let decoded = tk.decode(encoding.get_ids(), true)?;
-    [1m[94m|[0m                                      [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:155:27
-    [1m[94m|[0m
-[1m[94m155[0m [1m[94m|[0m     let tokens = encoding.get_ids();
-    [1m[94m|[0m                           [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1mSome errors have detailed explanations: E0308, E0599.[0m
-[1mFor more information about an error, try `rustc --explain E0308`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 5 previous errors; 3 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  5 errors  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[91merror[E0599][0m[1m: no method named `get_tokens` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:149:39
-    [1m[94m|[0m
-[1m[94m149[0m [1m[94m|[0m     println!("Tokens: {:?}", encoding.get_tokens());
-    [1m[94m|[0m                                       [1m[91m^^^^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:150:36
-    [1m[94m|[0m
-[1m[94m150[0m [1m[94m|[0m     println!("IDs: {:?}", encoding.get_ids());
-    [1m[94m|[0m                                    [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:152:38
-    [1m[94m|[0m
-[1m[94m152[0m [1m[94m|[0m     let decoded = tk.decode(encoding.get_ids(), true)?;
-    [1m[94m|[0m                                      [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[91merror[E0599][0m[1m: no method named `get_ids` found for struct `candle_core::Tensor` in the current scope[0m
-   [1m[94m--> [0msrc/main.rs:155:27
-    [1m[94m|[0m
-[1m[94m155[0m [1m[94m|[0m     let tokens = encoding.get_ids();
-    [1m[94m|[0m                           [1m[91m^^^^^^^[0m [1m[91mmethod not found in `candle_core::Tensor`[0m
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1mFor more information about this error, try `rustc --explain E0599`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 4 previous errors; 3 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  4 errors  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:118:22
-    [1m[94m|[0m
-[1m[94m118[0m [1m[94m|[0m     fn encode(&self, input: &[&str]) -> Result<Tensor> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:123:22
-    [1m[94m|[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-
-[1m[33mwarning[0m[1m: unused variable: `test`[0m
-   [1m[94m--> [0msrc/main.rs:148:9
-    [1m[94m|[0m
-[1m[94m148[0m [1m[94m|[0m     let test = model.encode(&[input])?;
-    [1m[94m|[0m         [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_test`[0m
-
-[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:58:8
-   [1m[94m|[0m
-[1m[94m58[0m [1m[94m|[0m struct Attention {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:61:8
-   [1m[94m|[0m
-[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
-  [1m[94m--> [0msrc/main.rs:66:8
-   [1m[94m|[0m
-[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
-   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: field `tokenizer` is never read[0m
-  [1m[94m--> [0msrc/main.rs:92:5
-   [1m[94m|[0m
-[1m[94m91[0m [1m[94m|[0m struct RecurrentLoopedTransfomer {
-   [1m[94m|[0m        [1m[94m-------------------------[0m [1m[94mfield in this struct[0m
-[1m[94m92[0m [1m[94m|[0m     tokenizer: Tokenizer,
-   [1m[94m|[0m     [1m[33m^^^^^^^^^[0m
-
-[1m[33mwarning[0m[1m: method `decode` is never used[0m
-   [1m[94m--> [0msrc/main.rs:123:8
-    [1m[94m|[0m
-[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
-    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
-[1m[94m...[0m
-[1m[94m123[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m        [1m[33m^^^^^^[0m
-
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 9 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  9 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[91merror[E0425][0m[1m: cannot find value `tk` in this scope[0m
-   [1m[94m--> [0msrc/main.rs:120:24
-    [1m[94m|[0m
-[1m[94m120[0m [1m[94m|[0m         let encoding = tk.encode(input, true)?;
-    [1m[94m|[0m                        [1m[91m^^[0m
-    [1m[94m|[0m
-   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: similarly named tuple variant `Ok` defined here
-[1m[96mhelp[0m: a tuple variant with a similar name exists
-    [1m[94m|[0m
-[1m[94m120[0m [91m- [0m        let encoding = [91mtk[0m.encode(input, true)?;
-[1m[94m120[0m [92m+ [0m        let encoding = [92mOk[0m.encode(input, true)?;
-    [1m[94m|[0m
-
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `input`[0m
-   [1m[94m--> [0msrc/main.rs:124:22
-    [1m[94m|[0m
-[1m[94m124[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
-    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
-    [1m[94m|[0m
-    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
-
-[1m[33mwarning[0m[1m: unused variable: `test`[0m
-   [1m[94m--> [0msrc/main.rs:149:9
-    [1m[94m|[0m
-[1m[94m149[0m [1m[94m|[0m     let test = model.encode(&[input])?;
-    [1m[94m|[0m         [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_test`[0m
-
-[1mFor more information about this error, try `rustc --explain E0425`.[0m
-[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
-[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 3 warnings emitted
-[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
-[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
-[1m[33mwarning[0m[1m: unused import: `Linear`[0m
-  [1m[94m--> [0msrc/main.rs:23:28
-   [1m[94m|[0m
-[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
-   [1m[94m|[0m                            [1m[33m^^^^^^[0m
-   [1m[94m|[0m
-   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
 [1m[33mwarning[0m[1m: unused variable: `encoding`[0m
    [1m[94m--> [0msrc/main.rs:120:13
     [1m[94m|[0m
@@ -1632,6 +53,925 @@
     [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
 [1m[94m...[0m
 [1m[94m124[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `test`[0m
+   [1m[94m--> [0msrc/main.rs:150:9
+    [1m[94m|[0m
+[1m[94m150[0m [1m[94m|[0m     let test = model.encode(&[input])?;
+    [1m[94m|[0m         [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_test`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.91s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.93s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 7 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 3 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  7 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `encoding`[0m
+   [1m[94m--> [0msrc/main.rs:120:13
+    [1m[94m|[0m
+[1m[94m120[0m [1m[94m|[0m         let encoding = self.tokenizer.encode(input, true)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_encoding`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:125:22
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:147:9
+    [1m[94m|[0m
+[1m[94m147[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:125:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m125[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.16s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[91merror[E0277][0m[1m: the trait bound `Vec<u32>: From<Encoding>` is not satisfied[0m
+   [1m[94m--> [0msrc/main.rs:121:41
+    [1m[94m|[0m
+[1m[94m121[0m [1m[94m|[0m         let tokens: Vec<u32> = encoding.into();
+    [1m[94m|[0m                                         [1m[91m^^^^[0m [1m[91mthe trait `From<Encoding>` is not implemented for `Vec<u32>`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: the following other types implement trait `From<T>`:
+              `Vec<T, A>` implements `From<BinaryHeap<T, A>>`
+              `Vec<T, A>` implements `From<Box<[T], A>>`
+              `Vec<T, A>` implements `From<VecDeque<T, A>>`
+              `Vec<T>` implements `From<&[T; N]>`
+              `Vec<T>` implements `From<&[T]>`
+              `Vec<T>` implements `From<&mut [T; N]>`
+              `Vec<T>` implements `From<&mut [T]>`
+              `Vec<T>` implements `From<Cow<'_, [T]>>`
+            and 10 others
+    [1m[94m= [0m[1mnote[0m: required for `Encoding` to implement `Into<Vec<u32>>`
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/main.rs:123:12
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m|[0m         Ok(tokens)
+    [1m[94m|[0m         [1m[94m--[0m [1m[91m^^^^^^[0m [1m[91mexpected `Tensor`, found `Vec<u32>`[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94marguments to this enum variant are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected struct `[1m[35mcandle_core::Tensor[0m`
+               found struct `[1m[35mVec<u32>[0m`
+[1m[96mhelp[0m: the type constructed contains `Vec<u32>` due to the type of the argument passed
+   [1m[94m--> [0msrc/main.rs:123:9
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m|[0m         Ok(tokens)
+    [1m[94m|[0m         [1m[96m^^^[0m[1m[94m------[0m[1m[96m^[0m
+    [1m[94m|[0m            [1m[94m|[0m
+    [1m[94m|[0m            [1m[94mthis argument influences the type of `Ok`[0m
+[1m[92mnote[0m: tuple variant defined here
+   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:126:22
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:148:9
+    [1m[94m|[0m
+[1m[94m148[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1mSome errors have detailed explanations: E0277, E0308.[0m
+[1mFor more information about an error, try `rustc --explain E0277`.[0m
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
+[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 3 warnings emitted
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[91merror[E0277][0m[1m: the trait bound `Vec<u32>: From<Encoding>` is not satisfied[0m
+   [1m[94m--> [0msrc/main.rs:121:41
+    [1m[94m|[0m
+[1m[94m121[0m [1m[94m|[0m         let tokens: Vec<u32> = encoding.into();
+    [1m[94m|[0m                                         [1m[91m^^^^[0m [1m[91mthe trait `From<Encoding>` is not implemented for `Vec<u32>`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: the following other types implement trait `From<T>`:
+              `Vec<T, A>` implements `From<BinaryHeap<T, A>>`
+              `Vec<T, A>` implements `From<Box<[T], A>>`
+              `Vec<T, A>` implements `From<VecDeque<T, A>>`
+              `Vec<T>` implements `From<&[T; N]>`
+              `Vec<T>` implements `From<&[T]>`
+              `Vec<T>` implements `From<&mut [T; N]>`
+              `Vec<T>` implements `From<&mut [T]>`
+              `Vec<T>` implements `From<Cow<'_, [T]>>`
+            and 10 others
+    [1m[94m= [0m[1mnote[0m: required for `Encoding` to implement `Into<Vec<u32>>`
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/main.rs:123:12
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m|[0m         Ok(tokens)
+    [1m[94m|[0m         [1m[94m--[0m [1m[91m^^^^^^[0m [1m[91mexpected `Tensor`, found `Vec<u32>`[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94marguments to this enum variant are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected struct `[1m[35mcandle_core::Tensor[0m`
+               found struct `[1m[35mVec<u32>[0m`
+[1m[96mhelp[0m: the type constructed contains `Vec<u32>` due to the type of the argument passed
+   [1m[94m--> [0msrc/main.rs:123:9
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m|[0m         Ok(tokens)
+    [1m[94m|[0m         [1m[96m^^^[0m[1m[94m------[0m[1m[96m^[0m
+    [1m[94m|[0m            [1m[94m|[0m
+    [1m[94m|[0m            [1m[94mthis argument influences the type of `Ok`[0m
+[1m[92mnote[0m: tuple variant defined here
+   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:126:22
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:148:9
+    [1m[94m|[0m
+[1m[94m148[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1mSome errors have detailed explanations: E0277, E0308.[0m
+[1mFor more information about an error, try `rustc --explain E0277`.[0m
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
+[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 2 previous errors; 3 warnings emitted
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  2 errors  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/main.rs:124:12
+    [1m[94m|[0m
+[1m[94m124[0m [1m[94m|[0m         Ok(tokens)
+    [1m[94m|[0m         [1m[94m--[0m [1m[91m^^^^^^[0m [1m[91mexpected `Tensor`, found `Vec<u32>`[0m
+    [1m[94m|[0m         [1m[94m|[0m
+    [1m[94m|[0m         [1m[94marguments to this enum variant are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected struct `[1m[35mcandle_core::Tensor[0m`
+               found struct `[1m[35mVec<u32>[0m`
+[1m[96mhelp[0m: the type constructed contains `Vec<u32>` due to the type of the argument passed
+   [1m[94m--> [0msrc/main.rs:124:9
+    [1m[94m|[0m
+[1m[94m124[0m [1m[94m|[0m         Ok(tokens)
+    [1m[94m|[0m         [1m[96m^^^[0m[1m[94m------[0m[1m[96m^[0m
+    [1m[94m|[0m            [1m[94m|[0m
+    [1m[94m|[0m            [1m[94mthis argument influences the type of `Ok`[0m
+[1m[92mnote[0m: tuple variant defined here
+   [1m[94m--> [0m/rustc/65407954098ca3c19f0d46092cb374b5d3e9dc3c/library/core/src/result.rs:561:4
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:127:22
+    [1m[94m|[0m
+[1m[94m127[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:149:9
+    [1m[94m|[0m
+[1m[94m149[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
+[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 3 warnings emitted
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[91merror[E0425][0m[1m: cannot find value `device` in this scope[0m
+   [1m[94m--> [0msrc/main.rs:123:40
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m|[0m         let tokens = Tensor::new(ids, &device)?;
+    [1m[94m|[0m                                        [1m[91m^^^^^^[0m
+    [1m[94m|[0m
+[1m[96mhelp[0m: you might have meant to use the available field
+    [1m[94m|[0m
+[1m[94m123[0m [1m[94m| [0m        let tokens = Tensor::new(ids, &[92mself.[0mdevice)?;
+    [1m[94m|[0m                                        [92m+++++[0m
+
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:128:22
+    [1m[94m|[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:151:9
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1mFor more information about this error, try `rustc --explain E0425`.[0m
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 3 warnings
+[1m[91merror[0m: could not compile `recurrent-looped-transformer` (bin "recurrent-looped-transformer") due to 1 previous error; 3 warnings emitted
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;9m  1 error  [0m[1m[38;5;235m[48;5;11m  3 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `token_tensor`[0m
+   [1m[94m--> [0msrc/main.rs:119:13
+    [1m[94m|[0m
+[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_token_tensor`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:128:22
+    [1m[94m|[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:151:9
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:128:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `token_tensor`[0m
+   [1m[94m--> [0msrc/main.rs:119:13
+    [1m[94m|[0m
+[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_token_tensor`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:128:22
+    [1m[94m|[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:151:9
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:128:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.78s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `token_tensor`[0m
+   [1m[94m--> [0msrc/main.rs:119:13
+    [1m[94m|[0m
+[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_token_tensor`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:128:22
+    [1m[94m|[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:151:9
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:128:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `token_tensor`[0m
+   [1m[94m--> [0msrc/main.rs:119:13
+    [1m[94m|[0m
+[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_token_tensor`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:128:22
+    [1m[94m|[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:151:9
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:128:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m        [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+[1m[38;5;255m[48;5;240m recurrent-looped-transformer [0m[1m[38;5;235m[48;5;204m check [0m[1m[38;5;235m[48;5;11m  8 warnings  [0m
+[1m[92m    Checking[0m recurrent-looped-transformer v0.1.0 (/Users/stephen/Desktop/iii/re-intro-to-candle-lib/recurrent-looped-transformer)
+[1m[33mwarning[0m[1m: unused import: `Linear`[0m
+  [1m[94m--> [0msrc/main.rs:23:28
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m use candle_nn::{Embedding, Linear, Module, Sequential};
+   [1m[94m|[0m                            [1m[33m^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `token_tensor`[0m
+   [1m[94m--> [0msrc/main.rs:119:13
+    [1m[94m|[0m
+[1m[94m119[0m [1m[94m|[0m         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
+    [1m[94m|[0m             [1m[33m^^^^^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_token_tensor`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `input`[0m
+   [1m[94m--> [0msrc/main.rs:128:22
+    [1m[94m|[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+    [1m[94m|[0m                      [1m[33m^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_input`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `tk`[0m
+   [1m[94m--> [0msrc/main.rs:151:9
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
+    [1m[94m|[0m         [1m[33m^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_tk`[0m
+
+[1m[33mwarning[0m[1m: struct `Attention` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:58:8
+   [1m[94m|[0m
+[1m[94m58[0m [1m[94m|[0m struct Attention {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: struct `EncoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:61:8
+   [1m[94m|[0m
+[1m[94m61[0m [1m[94m|[0m struct EncoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: struct `DecoderBlock` is never constructed[0m
+  [1m[94m--> [0msrc/main.rs:66:8
+   [1m[94m|[0m
+[1m[94m66[0m [1m[94m|[0m struct DecoderBlock {
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `decode` is never used[0m
+   [1m[94m--> [0msrc/main.rs:128:8
+    [1m[94m|[0m
+[1m[94m 99[0m [1m[94m|[0m impl RecurrentLoopedTransfomer {
+    [1m[94m|[0m [1m[94m------------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m128[0m [1m[94m|[0m     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
     [1m[94m|[0m        [1m[33m^^^^^^[0m
 
 [1m[33mwarning[0m: `recurrent-looped-transformer` (bin "recurrent-looped-transformer") generated 8 warnings (run `cargo fix --bin "recurrent-looped-transformer" -p recurrent-looped-transformer` to apply 4 suggestions)

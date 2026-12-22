@@ -196,7 +196,7 @@
             },
             {
               "csi": "\u001b[1m",
-              "raw": ": unused variable: `encoding`"
+              "raw": ": unused variable: `token_tensor`"
             }
           ]
         }
@@ -218,7 +218,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:120:13"
+              "raw": "src/main.rs:119:13"
             }
           ]
         }
@@ -250,7 +250,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "120"
+              "raw": "119"
             },
             {
               "csi": "",
@@ -262,7 +262,7 @@
             },
             {
               "csi": "",
-              "raw": "         let encoding = self.tokenizer.encode(input, true)?;"
+              "raw": "         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;"
             }
           ]
         }
@@ -288,7 +288,7 @@
             },
             {
               "csi": "\u001b[1m\u001b[33m",
-              "raw": "^^^^^^^^"
+              "raw": "^^^^^^^^^^^^"
             },
             {
               "csi": "",
@@ -296,7 +296,7 @@
             },
             {
               "csi": "\u001b[1m\u001b[33m",
-              "raw": "help: if this is intentional, prefix it with an underscore: `_encoding`"
+              "raw": "help: if this is intentional, prefix it with an underscore: `_token_tensor`"
             }
           ]
         }
@@ -389,7 +389,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:124:22"
+              "raw": "src/main.rs:128:22"
             }
           ]
         }
@@ -421,7 +421,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "124"
+              "raw": "128"
             },
             {
               "csi": "",
@@ -494,7 +494,7 @@
             },
             {
               "csi": "\u001b[1m",
-              "raw": ": unused variable: `test`"
+              "raw": ": unused variable: `tk`"
             }
           ]
         }
@@ -516,7 +516,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:149:9"
+              "raw": "src/main.rs:151:9"
             }
           ]
         }
@@ -548,7 +548,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "149"
+              "raw": "151"
             },
             {
               "csi": "",
@@ -560,7 +560,7 @@
             },
             {
               "csi": "",
-              "raw": "     let test = model.encode(&[input])?;"
+              "raw": "     let tk = Tokenizer::from_pretrained(\"bert-base-uncased\", None)?;"
             }
           ]
         }
@@ -586,7 +586,7 @@
             },
             {
               "csi": "\u001b[1m\u001b[33m",
-              "raw": "^^^^"
+              "raw": "^^"
             },
             {
               "csi": "",
@@ -594,7 +594,7 @@
             },
             {
               "csi": "\u001b[1m\u001b[33m",
-              "raw": "help: if this is intentional, prefix it with an underscore: `_test`"
+              "raw": "help: if this is intentional, prefix it with an underscore: `_tk`"
             }
           ]
         }
@@ -1044,7 +1044,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:124:8"
+              "raw": "src/main.rs:128:8"
             }
           ]
         }
@@ -1150,7 +1150,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "124"
+              "raw": "128"
             },
             {
               "csi": "",
@@ -1403,7 +1403,7 @@
           },
           {
             "csi": "\u001b[1m",
-            "raw": ": unused variable: `encoding`"
+            "raw": ": unused variable: `token_tensor`"
           }
         ]
       }
@@ -1423,7 +1423,7 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:120:13"
+            "raw": "src/main.rs:119:13"
           }
         ]
       }
@@ -1451,7 +1451,7 @@
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "120"
+            "raw": "119"
           },
           {
             "csi": "",
@@ -1463,7 +1463,7 @@
           },
           {
             "csi": "",
-            "raw": "         let encoding = self.tokenizer.encode(input, true)?;"
+            "raw": "         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;"
           }
         ]
       }
@@ -1487,7 +1487,7 @@
           },
           {
             "csi": "\u001b[1m\u001b[33m",
-            "raw": "^^^^^^^^"
+            "raw": "^^^^^^^^^^^^"
           },
           {
             "csi": "",
@@ -1495,7 +1495,7 @@
           },
           {
             "csi": "\u001b[1m\u001b[33m",
-            "raw": "help: if this is intentional, prefix it with an underscore: `_encoding`"
+            "raw": "help: if this is intentional, prefix it with an underscore: `_token_tensor`"
           }
         ]
       }
@@ -1580,7 +1580,7 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:124:22"
+            "raw": "src/main.rs:128:22"
           }
         ]
       }
@@ -1608,7 +1608,7 @@
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "124"
+            "raw": "128"
           },
           {
             "csi": "",
@@ -1677,7 +1677,7 @@
           },
           {
             "csi": "\u001b[1m",
-            "raw": ": unused variable: `test`"
+            "raw": ": unused variable: `tk`"
           }
         ]
       }
@@ -1697,7 +1697,7 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:149:9"
+            "raw": "src/main.rs:151:9"
           }
         ]
       }
@@ -1725,7 +1725,7 @@
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "149"
+            "raw": "151"
           },
           {
             "csi": "",
@@ -1737,7 +1737,7 @@
           },
           {
             "csi": "",
-            "raw": "     let test = model.encode(&[input])?;"
+            "raw": "     let tk = Tokenizer::from_pretrained(\"bert-base-uncased\", None)?;"
           }
         ]
       }
@@ -1761,7 +1761,7 @@
           },
           {
             "csi": "\u001b[1m\u001b[33m",
-            "raw": "^^^^"
+            "raw": "^^"
           },
           {
             "csi": "",
@@ -1769,7 +1769,7 @@
           },
           {
             "csi": "\u001b[1m\u001b[33m",
-            "raw": "help: if this is intentional, prefix it with an underscore: `_test`"
+            "raw": "help: if this is intentional, prefix it with an underscore: `_tk`"
           }
         ]
       }
@@ -2181,7 +2181,7 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:124:8"
+            "raw": "src/main.rs:128:8"
           }
         ]
       }
@@ -2277,7 +2277,7 @@
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "124"
+            "raw": "128"
           },
           {
             "csi": "",

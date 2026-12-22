@@ -52,8 +52,8 @@ use tokenizers::tokenizer::{Result, Tokenizer};
 /// 
 /// 
 
-const INHIDDEN: usize = 128;
-const INLATENT: usize = 64;
+const INHIDDEN: usize = 32;
+const INLATENT: usize = 16;
 
 struct Attention {
 }
@@ -118,7 +118,11 @@ impl RecurrentLoopedTransfomer {
     fn encode(&self, input: &[&str]) -> Result<Tensor> {
         let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &self.device)?;
         let encoding = self.tokenizer.encode(input, true)?;
-        Ok(token_tensor)
+        let ids = encoding.get_ids();
+        let ids: Vec<u32> = ids.into();
+        let tokens = Tensor::new(ids, &self.device)?;
+
+        Ok(tokens)
     }
 
     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
@@ -137,6 +141,7 @@ impl RecurrentLoopedTransfomer {
 fn main() -> Result<()> {
     let varmap = VarMap::new();
     let device = Device::Cpu;
+    //let device = Device::metal_if_avaiable();
     let varbuilder = VarBuilder::from_varmap(
         &varmap,
         DType::F32,
@@ -145,22 +150,22 @@ fn main() -> Result<()> {
     let model = RecurrentLoopedTransfomer::init(device.clone(), varbuilder)?;
     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
     let input = "Hello Wisfiy";
-    let encoding = tk.encode(input, true)?;
-    let test = model.encode(&[input])?;
+    //let encoding = tk.encode(input, true)?;
+    let tokens = model.encode(&[input])?;
 
-    println!("Tokens: {:?}", encoding.get_tokens());
-    println!("Tokens: {:?}", encoding.get_tokens());
-    println!("IDs: {:?}", encoding.get_ids());
-    //println!("Hello, world!");
-    let decoded = tk.decode(encoding.get_ids(), true)?;
-    println!("Decoded: {}", decoded);
+    println!("Tokens from model: {:?}", tokens);
+    //println!("Tokens: {:?}", encoding.get_tokens());
+    //println!("IDs: {:?}", encoding.get_ids());
+    ////println!("Hello, world!");
+    //let decoded = tk.decode(encoding.get_ids(), true)?;
+    //println!("Decoded: {}", decoded);
 
-    let tokens = encoding.get_ids();
-    let tt: Vec<u32> = tokens.into();
+    //let tokens = encoding.get_ids();
+    //let tt: Vec<u32> = tokens.into();
     //let token_tensor = Tensor::new(&[1.0f32,2.0,3.0,4.0,5.0,6.0], &device)?;
-    let token_tensor = Tensor::new(tt, &device)?;
-    println!("{}", token_tensor);
-    let out = model.forward(&token_tensor)?;
-    println!("{}", out);
+    //let token_tensor = Tensor::new(tt, &device)?;
+    //println!("{}", token_tensor);
+    let out = model.forward(&tokens)?;
+    println!("Output: {}", out);
     Ok(())
 }
