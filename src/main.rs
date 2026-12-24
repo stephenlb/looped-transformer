@@ -13,13 +13,14 @@
 ///  Blum StephenGPT
 
 
+
 /// TODO a forward pass on basic
 /// TODO find a tokenizern - some other persons tokenizer
 /// TODO how many params should it be????? 101m
 /// TODO 
 /// TODO 
 
-use candle_core::{Tensor, Device, DType};
+use candle_core::{Tensor, Device, DType, D};
 use candle_nn::{Embedding, Linear, Module, Sequential};
 use candle_nn::{VarBuilder, VarMap, embedding, linear, seq};
 
@@ -126,6 +127,16 @@ impl RecurrentLoopedTransfomer {
     }
 
     fn decode(&self, input: &Tensor) -> Result<Vec<String>> {
+        // Batch Token Logits
+        let tokens: Tensor = input.argmax(D::Minus1)?;
+        //let tokens: Vec<Vec<u32>> = tokens.to_vec2()?;
+        //println!("Vec<Vec<u32>>: {:?}", tokens);
+        println!("ARG MAX Yah!: {:?}", tokens);
+
+        //let out: Vec<String> = tokens.iter().map(|v| self.tokenizer.decode(v.as_slice(), true).unwrap()).collect();
+        //Ok(out)
+        //let decoded = self.tokenizer.decode(tokens.as_slice(), true);
+        //println!("Decoded: {}", decoded);
         Ok(["asdf".to_string()].to_vec())
     }
 
@@ -133,8 +144,6 @@ impl RecurrentLoopedTransfomer {
         let embeddings = self.embed.forward(input)?;
         let out = self.ff.forward(&embeddings)?;
         Ok(out)
-
-        //Ok(Tensor::new(&[1f32], &self.device)?)
     }
 }
 
@@ -150,13 +159,13 @@ fn main() -> Result<()> {
     let model = RecurrentLoopedTransfomer::init(device.clone(), varbuilder)?;
     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
     let input = "Hello Wisfiy";
-    //let encoding = tk.encode(input, true)?;
     let tokens = model.encode(&[input])?;
 
+    let encoding = tk.encode(input, true)?;
     println!("Tokens from model: {:?}", tokens);
-    //println!("Tokens: {:?}", encoding.get_tokens());
-    //println!("IDs: {:?}", encoding.get_ids());
-    ////println!("Hello, world!");
+    println!("Tokens: {:?}", encoding.get_tokens());
+    println!("IDs: {:?}", encoding.get_ids());
+    //println!("Hello, world!");
     //let decoded = tk.decode(encoding.get_ids(), true)?;
     //println!("Decoded: {}", decoded);
 
@@ -166,6 +175,8 @@ fn main() -> Result<()> {
     //let token_tensor = Tensor::new(tt, &device)?;
     //println!("{}", token_tensor);
     let out = model.forward(&tokens)?;
-    println!("Output: {}", out);
+
+    let response: Vec<String> = model.decode(&out)?;
+    println!("OUTPUT: {}", out);
     Ok(())
 }
