@@ -160,11 +160,16 @@ fn main() -> Result<()> {
     let tk = Tokenizer::from_pretrained("bert-base-uncased", None)?;
     let input = "Hello Wisfiy";
     let tokens = model.encode(&[input])?;
+    let count = tokens.dims()[0];
+    println!("Tokens: {:?}", count);
+    
+    let tokens = tokens.reshape((1,count))?;
+    println!("Tokens: {:?}", tokens.dims());
 
-    let encoding = tk.encode(input, true)?;
-    println!("Tokens from model: {:?}", tokens);
-    println!("Tokens: {:?}", encoding.get_tokens());
-    println!("IDs: {:?}", encoding.get_ids());
+    //let encoding = tk.encode(input, true)?;
+    //println!("Tokens from model: {:?}", tokens);
+    //println!("Tokens: {:?}", encoding.get_tokens());
+    //println!("IDs: {:?}", encoding.get_ids());
     //println!("Hello, world!");
     //let decoded = tk.decode(encoding.get_ids(), true)?;
     //println!("Decoded: {}", decoded);
@@ -175,8 +180,12 @@ fn main() -> Result<()> {
     //let token_tensor = Tensor::new(tt, &device)?;
     //println!("{}", token_tensor);
     let out = model.forward(&tokens)?;
+    println!("size:{:?}", out.dims()); 
+    let decoded = model.decode(&out)?;
+    println!("OUTPUT: {:?}", decoded);
 
-    let response: Vec<String> = model.decode(&out)?;
-    println!("OUTPUT: {}", out);
+    //B S T
+    //let response: Vec<String> = model.decode(&out)?;
+    //println!("OUTPUT: {}", out);
     Ok(())
 }

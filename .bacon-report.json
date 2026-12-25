@@ -367,7 +367,7 @@
             },
             {
               "csi": "\u001b[1m",
-              "raw": ": unused variable: `response`"
+              "raw": ": unused variable: `tk`"
             }
           ]
         }
@@ -389,7 +389,7 @@
             },
             {
               "csi": "",
-              "raw": "src/main.rs:179:9"
+              "raw": "src/main.rs:160:9"
             }
           ]
         }
@@ -421,7 +421,7 @@
           "strings": [
             {
               "csi": "\u001b[1m\u001b[94m",
-              "raw": "179"
+              "raw": "160"
             },
             {
               "csi": "",
@@ -433,7 +433,7 @@
             },
             {
               "csi": "",
-              "raw": "     let response: Vec<String> = model.decode(&out)?;"
+              "raw": "     let tk = Tokenizer::from_pretrained(\"bert-base-uncased\", None)?;"
             }
           ]
         }
@@ -459,7 +459,7 @@
             },
             {
               "csi": "\u001b[1m\u001b[33m",
-              "raw": "^^^^^^^^"
+              "raw": "^^"
             },
             {
               "csi": "",
@@ -467,7 +467,7 @@
             },
             {
               "csi": "\u001b[1m\u001b[33m",
-              "raw": "help: if this is intentional, prefix it with an underscore: `_response`"
+              "raw": "help: if this is intentional, prefix it with an underscore: `_tk`"
             }
           ]
         }
@@ -913,7 +913,7 @@
             },
             {
               "csi": "",
-              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.14s"
+              "raw": " `dev` profile [unoptimized + debuginfo] target(s) in 0.15s"
             }
           ]
         }
@@ -1240,7 +1240,7 @@
           },
           {
             "csi": "\u001b[1m",
-            "raw": ": unused variable: `response`"
+            "raw": ": unused variable: `tk`"
           }
         ]
       }
@@ -1260,7 +1260,7 @@
           },
           {
             "csi": "",
-            "raw": "src/main.rs:179:9"
+            "raw": "src/main.rs:160:9"
           }
         ]
       }
@@ -1288,7 +1288,7 @@
         "strings": [
           {
             "csi": "\u001b[1m\u001b[94m",
-            "raw": "179"
+            "raw": "160"
           },
           {
             "csi": "",
@@ -1300,7 +1300,7 @@
           },
           {
             "csi": "",
-            "raw": "     let response: Vec<String> = model.decode(&out)?;"
+            "raw": "     let tk = Tokenizer::from_pretrained(\"bert-base-uncased\", None)?;"
           }
         ]
       }
@@ -1324,7 +1324,7 @@
           },
           {
             "csi": "\u001b[1m\u001b[33m",
-            "raw": "^^^^^^^^"
+            "raw": "^^"
           },
           {
             "csi": "",
@@ -1332,7 +1332,7 @@
           },
           {
             "csi": "\u001b[1m\u001b[33m",
-            "raw": "help: if this is intentional, prefix it with an underscore: `_response`"
+            "raw": "help: if this is intentional, prefix it with an underscore: `_tk`"
           }
         ]
       }
